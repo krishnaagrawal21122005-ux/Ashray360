@@ -1,0 +1,1663 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashray360</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212f;
+      --muted: #667085;
+      --line: #d8dee8;
+      --surface: #ffffff;
+      --soft: #f5f7fa;
+      --teal: #0e7c75;
+      --green: #2f8f46;
+      --amber: #b7791f;
+      --red: #c2413b;
+      --blue: #2862a8;
+      --violet: #6750a4;
+      --shadow: 0 10px 30px rgba(24, 33, 47, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(245, 247, 250, .92), rgba(245, 247, 250, 1)),
+        url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='54' height='54' patternUnits='userSpaceOnUse'%3E%3Cpath d='M54 0H0v54' fill='none' stroke='%23c8d5dd' stroke-width='1' opacity='.36'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23eef4f2'/%3E%3Crect width='1600' height='900' fill='url(%23grid)'/%3E%3Cpath d='M0 240c190-74 350-89 514-42 173 50 297 12 459-36 210-62 372-44 627 58v680H0z' fill='%23dbeae5' opacity='.74'/%3E%3Cpath d='M0 630c251-76 433-61 632 0 203 62 421 88 968-73v343H0z' fill='%23d7e2ef' opacity='.8'/%3E%3Ccircle cx='1246' cy='166' r='84' fill='%23f5d48b' opacity='.56'/%3E%3C/svg%3E");
+      color: var(--ink);
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: rgba(255, 255, 255, .88);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #0e7c75;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav button {
+      width: 100%;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      color: #344054;
+      background: transparent;
+      text-align: left;
+    }
+
+    .nav button.active {
+      background: #e6f3f1;
+      color: #075a55;
+      font-weight: 700;
+    }
+
+    .nav svg, .icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .ward-card {
+      margin-top: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 14px;
+    }
+
+    .ward-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .ward-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .sync {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .main {
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0 0 5px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 740px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .icon-btn, .primary-btn {
+      min-height: 40px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      box-shadow: 0 1px 0 rgba(24, 33, 47, .04);
+    }
+
+    .icon-btn {
+      width: 40px;
+      padding: 0;
+    }
+
+    .primary-btn {
+      border-color: #0e7c75;
+      background: #0e7c75;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) repeat(4, minmax(130px, .7fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .92);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      margin: 7px 0 8px;
+      line-height: 1;
+    }
+
+    .trend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .trend.warn { color: var(--amber); }
+    .trend.bad { color: var(--red); }
+    .trend.info { color: var(--blue); }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, .85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, .94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h3 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .panel-head small {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--soft);
+    }
+
+    .tabs button {
+      min-height: 30px;
+      border-radius: 5px;
+      padding: 5px 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tabs button.active {
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(24, 33, 47, .08);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #edf0f4;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      background: #fafbfc;
+    }
+
+    td {
+      font-size: 13px;
+    }
+
+    .resident {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--teal);
+    }
+
+    .avatar.blue { background: var(--blue); }
+    .avatar.violet { background: var(--violet); }
+    .avatar.green { background: var(--green); }
+    .avatar.amber { background: var(--amber); }
+
+    .resident-photo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #d8e7e4;
+      flex: 0 0 auto;
+    }
+
+    .photo-upload {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .photo-preview[hidden] { display: none; }
+
+    .resident b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .resident span, .subtle {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 25px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status.good { background: #e8f5eb; color: #276b38; }
+    .status.watch { background: #fff3dc; color: #8a570f; }
+    .status.risk { background: #fde9e7; color: #a43631; }
+    .status.link { background: #e9f0fb; color: #24558f; }
+    .status.returned { background: #e4f7ef; color: #116149; }
+    .status.returned { background: #e8f5eb; color: #276b38; }
+
+    .bar {
+      height: 8px;
+      min-width: 100px;
+      border-radius: 999px;
+      background: #e8edf3;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .bar.amber i { background: var(--amber); }
+    .bar.green i { background: var(--green); }
+    .bar.blue i { background: var(--blue); }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .right-rail {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline {
+      padding: 4px 16px 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0f4;
+      width: 100%;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+
+    .step:last-child { border-bottom: 0; }
+
+    button.step:hover b,
+    button.step.active b {
+      color: var(--teal);
+    }
+
+    .dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      margin-top: 2px;
+    }
+
+    .dot.warn { background: var(--amber); }
+    .dot.blue { background: var(--blue); }
+    .dot.red { background: var(--red); }
+
+    .step b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .chart {
+      padding: 16px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 38px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .chart-row .track {
+      height: 12px;
+      border-radius: 999px;
+      background: #e8edf3;
+      overflow: hidden;
+    }
+
+    .chart-row i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    .chart-row:nth-child(2) i { background: var(--green); }
+    .chart-row:nth-child(3) i { background: var(--amber); }
+    .chart-row:nth-child(4) i { background: var(--violet); }
+
+    .drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(440px, 94vw);
+      background: white;
+      border-left: 1px solid var(--line);
+      transform: translateX(105%);
+      transition: transform .2s ease;
+      box-shadow: -20px 0 40px rgba(24, 33, 47, .16);
+      z-index: 20;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 14px;
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .profile-photo-frame {
+      width: 100%;
+      height: 240px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+    }
+
+    .profile-photo-large {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #eef2f6;
+    }
+
+    .profile-photo-fallback {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: white;
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .profile-photo-large[hidden],
+    .profile-photo-fallback[hidden] { display: none; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--soft);
+    }
+
+    .mini span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 5px;
+    }
+
+    .mini b { font-size: 15px; }
+
+    .notes {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfd;
+      margin-top: 12px;
+    }
+
+    .notes h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+    }
+
+    .notes ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-grid label, .form-full {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-grid input, .form-grid select, .form-full textarea, .form-full input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: var(--ink);
+      min-height: 40px;
+      padding: 9px 10px;
+      outline: 0;
+    }
+
+    .form-full textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .empty-state {
+      padding: 34px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(80px);
+      background: #18212f;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease;
+      font-size: 13px;
+      z-index: 30;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .ward-card { display: none; }
+      .content-grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .main { padding: 16px; }
+      .topbar { grid-template-columns: 1fr; }
+      .actions { justify-content: flex-start; }
+      .topbar h2 { font-size: 23px; }
+      .filters, .metrics, .mini-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .tabs { width: 100%; }
+      .tabs button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Platform navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.4-7 11-7 11z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Ashray360<span>Every Journey Tracked, Every Life Supported.</span></h1>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="active" type="button" data-section="dashboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="8"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="15" width="7" height="6"></rect></svg>
+          Dashboard
+        </button>
+        <button type="button" data-section="residents">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Residents
+        </button>
+        <button type="button" data-section="health">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          Health
+        </button>
+        <button type="button" data-section="rehab">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path><path d="M9 12l2 2 4-5"></path></svg>
+          Rehab
+        </button>
+        <button type="button" data-section="reunification">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+          Reunification
+        </button>
+      </nav>
+
+      <div class="ward-card">
+        <strong>Today at Jaipur Ashram</strong>
+        <p>Care notes are synced from OPD, physiotherapy, counselling, and field follow-up teams.</p>
+        <div class="sync">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>
+          <span id="lastUpdated">Updated just now</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="sectionEyebrow">Unified resident intelligence</p>
+          <h2 id="sectionTitle">Track health, rehabilitation, and family reunification in one care workflow.</h2>
+          <p id="sectionCopy">Designed for Apna Ghar Ashram teams to spot risk early, coordinate treatment, measure recovery, and move residents toward safe family or community reintegration.</p>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          </button>
+          <button class="icon-btn" type="button" title="Export report" aria-label="Export report" data-toast="Monthly quality-of-life report queued">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+          </button>
+          <button class="primary-btn" type="button" id="newResident">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+            Add resident
+          </button>
+        </div>
+      </header>
+
+      <section class="filters" aria-label="Resident filters">
+        <label class="field">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input id="search" type="search" placeholder="Search resident, ID, ward, or family lead">
+        </label>
+        <label class="field">
+          <select id="statusFilter">
+            <option value="all">All care status</option>
+            <option value="Stable">Stable</option>
+            <option value="Watch">Watch</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </label>
+        <label class="field">
+          <select id="wardFilter">
+            <option value="all">All wards</option>
+            <option>Medical</option>
+            <option>Rehab</option>
+          </select>
+        </label>
+        <label class="field">
+          <select>
+            <option>This month</option>
+            <option>This quarter</option>
+            <option>Financial year</option>
+          </select>
+        </label>
+        <label class="field">
+          <select>
+            <option>Quality of life score</option>
+            <option>Health risk score</option>
+            <option>Reunification readiness</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="Care metrics">
+        <article class="metric">
+          <span>Residents tracked</span>
+          <strong id="metricResidents">0</strong>
+          <div class="trend info"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> Ready for new entries</div>
+        </article>
+        <article class="metric">
+          <span>Health interventions</span>
+          <strong id="metricHealth">0</strong>
+          <div class="trend info"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg> Health notes recorded</div>
+        </article>
+        <article class="metric">
+          <span>Rehab milestones</span>
+          <strong id="metricRehab">0%</strong>
+          <div class="trend"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"></path></svg> Average progress</div>
+        </article>
+        <article class="metric">
+          <span>Reunification leads</span>
+          <strong id="metricFamily">0</strong>
+          <div class="trend warn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg> Family leads entered</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 id="boardTitle">Resident care board</h3>
+              <small id="boardCopy">Live view of priority residents, treatment plans, and reintegration readiness</small>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Care board views">
+              <button class="active" type="button" id="tabOne" data-board-view="0">Priority</button>
+              <button type="button" id="tabTwo" data-board-view="1">Ward</button>
+              <button type="button" id="tabThree" data-board-view="2">Family</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr id="tableHeaderRow">
+                  <th>Resident</th>
+                  <th>Status</th>
+                  <th>Ward</th>
+                  <th>Rehab</th>
+                  <th>Family lead</th>
+                  <th>Next action</th>
+                </tr>
+              </thead>
+              <tbody id="residentRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="right-rail">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Reunification pipeline</h3>
+                <small>Resident journeys from identity clues to safe return</small>
+              </div>
+            </div>
+            <div class="timeline">
+              <button class="step" type="button" data-pipeline="identity">
+                <div class="dot blue"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></div>
+                <div><b>Identity clues captured</b><p id="pipelineIdentity">No resident identity clues entered yet.</p></div>
+              </button>
+              <button class="step" type="button" data-pipeline="pending">
+                <div class="dot warn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></div>
+                <div><b>Field verification pending</b><p id="pipelinePending">No pending family leads entered yet.</p></div>
+              </button>
+              <button class="step" type="button" data-pipeline="active">
+                <div class="dot"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg></div>
+                <div><b>Family counselling active</b><p id="pipelineActive">No active family counselling records yet.</p></div>
+              </button>
+              <button class="step" type="button" data-pipeline="returned">
+                <div class="dot red"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v8H2"></path><path d="M22 12A10 10 0 0 1 12 22 10 10 0 0 1 2 12V10"></path></svg></div>
+                <div><b>Post-return monitoring</b><p id="pipelineMonitoring">No post-return monitoring records yet.</p></div>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Quality-of-life drivers</h3>
+                <small>Signals used for data-driven care planning</small>
+              </div>
+            </div>
+            <div class="chart">
+              <div class="chart-row"><span>Medication</span><div class="track"><i id="chartMedication" style="width: 0%"></i></div><b id="scoreMedication">0</b></div>
+              <div class="chart-row"><span>Mobility</span><div class="track"><i id="chartMobility" style="width: 0%"></i></div><b id="scoreMobility">0</b></div>
+              <div class="chart-row"><span>Nutrition</span><div class="track"><i id="chartNutrition" style="width: 0%"></i></div><b id="scoreNutrition">0</b></div>
+              <div class="chart-row"><span>Social bond</span><div class="track"><i id="chartSocial" style="width: 0%"></i></div><b id="scoreSocial">0</b></div>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <section class="drawer" id="drawer" aria-label="Resident profile panel">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerName">Resident profile</h3>
+        <span class="subtle" id="drawerMeta">Care summary</span>
+      </div>
+      <button class="icon-btn" type="button" id="closeDrawer" title="Close" aria-label="Close profile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="profile-photo-frame">
+        <img class="profile-photo-large" id="drawerPhoto" alt="Patient photo" hidden>
+        <div class="profile-photo-fallback" id="drawerPhotoFallback">AG</div>
+      </div>
+      <span class="status good" id="drawerStatus">Stable</span>
+      <div class="mini-grid">
+        <div class="mini"><span>Health risk</span><b id="drawerRisk">Low</b></div>
+        <div class="mini"><span>Rehab progress</span><b id="drawerRehab">82%</b></div>
+        <div class="mini"><span>Family tracing</span><b id="drawerFamily">Verified</b></div>
+        <div class="mini"><span>Next review</span><b id="drawerReview">Today</b></div>
+      </div>
+      <div class="notes">
+        <h4>Care plan</h4>
+        <ul id="drawerNotes"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="drawer" id="intakeDrawer" aria-label="Add resident panel">
+    <div class="drawer-head">
+      <div>
+        <h3 id="formTitle">Add resident</h3>
+        <span class="subtle">Enter resident health, rehab, and family information</span>
+      </div>
+      <button class="icon-btn" type="button" id="closeIntake" title="Close" aria-label="Close intake form">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+    <form class="drawer-body" id="residentForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <label>Patient registration number
+          <input id="residentRegistration" required autocomplete="off" placeholder="Enter registration number">
+        </label>
+        <label>Full name
+          <input id="residentName" required autocomplete="off" placeholder="Enter resident name">
+        </label>
+        <label>Age
+          <input id="residentAge" type="number" min="0" max="120" placeholder="Age">
+        </label>
+        <label>Gender
+          <select id="residentGender">
+            <option value="">Select gender</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <label>Ward
+          <select id="residentWard">
+            <option>Medical</option>
+            <option>Rehab</option>
+          </select>
+        </label>
+        <label>Care status
+          <select id="residentStatus">
+            <option>Stable</option>
+            <option>Watch</option>
+            <option>Critical</option>
+          </select>
+        </label>
+        <label>Health risk
+          <select id="residentRisk">
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+          </select>
+        </label>
+        <label>Rehab progress
+          <input id="residentRehab" type="number" min="0" max="100" value="0">
+        </label>
+      </div>
+      <label class="form-full">Patient photo
+        <div class="photo-upload">
+          <img class="photo-preview" id="photoPreview" alt="Patient photo preview" hidden>
+          <input id="residentPhoto" type="file" accept="image/png,image/jpeg,image/webp">
+        </div>
+      </label>
+      <label class="form-full">Health information
+        <textarea id="residentHealth" placeholder="Vitals, diagnosis, medicines, treatment needs, diet, counselling notes"></textarea>
+      </label>
+      <label class="form-full">Family reunification information
+        <input id="residentFamily" placeholder="Family lead, location, verification status, contact notes">
+      </label>
+      <label class="form-full">Next action
+        <input id="residentAction" placeholder="Doctor review, field visit, counselling call, follow-up date">
+      </label>
+      <label class="form-full">Marital status
+        <select id="residentMaritalStatus">
+          <option value="">Select marital status</option>
+          <option>Unmarried</option>
+          <option>Married</option>
+          <option>Widowed</option>
+          <option>Divorced</option>
+          <option>Separated</option>
+          <option>Prefer not to say</option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button class="icon-btn" type="button" id="resetForm" title="Clear form" aria-label="Clear form">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>
+        </button>
+        <button class="primary-btn" type="submit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8"></path><path d="M7 3v5h8"></path></svg>
+          Save resident
+        </button>
+      </div>
+    </form>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "apnaGharResidentsLive";
+    let residents = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map((resident) => ({
+      ...resident,
+      registrationNumber: resident.registrationNumber || resident.id,
+      gender: resident.gender || "",
+      photo: resident.photo || "",
+      maritalStatus: resident.maritalStatus || "",
+      ward: ["Medical", "Rehab"].includes(resident.ward) ? resident.ward : "Medical"
+    }));
+
+    const rows = document.querySelector("#residentRows");
+    const search = document.querySelector("#search");
+    const statusFilter = document.querySelector("#statusFilter");
+    const wardFilter = document.querySelector("#wardFilter");
+    const drawer = document.querySelector("#drawer");
+    const intakeDrawer = document.querySelector("#intakeDrawer");
+    const residentForm = document.querySelector("#residentForm");
+    const toast = document.querySelector("#toast");
+    const tableHeaderRow = document.querySelector("#tableHeaderRow");
+    let activeSection = "dashboard";
+    let activePipeline = "all";
+    let activeBoardView = 0;
+    let selectedPhotoData = "";
+
+    const sectionViews = {
+      dashboard: {
+        eyebrow: "Unified resident intelligence",
+        title: "Track health, rehabilitation, and family reunification in one care workflow.",
+        copy: "Designed for Apna Ghar Ashram teams to spot risk early, coordinate treatment, measure recovery, and move residents toward safe family or community reintegration.",
+        board: "Resident care board",
+        boardCopy: "Live view of priority residents, treatment plans, and reintegration readiness",
+        search: "Search resident, ID, ward, or family lead",
+        tabs: ["Priority", "Ward", "Family"],
+        empty: "Use Add resident to enter names and health information."
+      },
+      residents: {
+        eyebrow: "Residents",
+        title: "Manage resident profiles and care ownership.",
+        copy: "Add, search, edit, and review each resident record from one list.",
+        board: "Resident directory",
+        boardCopy: "Resident names, ward allocation, status, family information, and next action",
+        search: "Search resident name, ID, age, ward, or family lead",
+        tabs: ["All", "Ward", "Status"],
+        empty: "Use Add resident to create the first resident profile."
+      },
+      health: {
+        eyebrow: "Health records",
+        title: "Review health risk and treatment information.",
+        copy: "Use this section to track health status, risk level, medical notes, and care follow-ups.",
+        board: "Health care board",
+        boardCopy: "Resident health risk, current notes, care status, and next clinical action",
+        search: "Search health notes, resident name, risk, or status",
+        tabs: ["All", "Risk", "Review"],
+        empty: "Add a resident and enter health information to build the health register."
+      },
+      rehab: {
+        eyebrow: "Rehabilitation",
+        title: "Monitor rehabilitation progress and recovery milestones.",
+        copy: "Track progress percentages, current ward support, and follow-up actions for each resident.",
+        board: "Rehab progress board",
+        boardCopy: "Rehab completion, care status, ward assignment, and next milestone",
+        search: "Search resident name, ward, rehab status, or next milestone",
+        tabs: ["Progress", "Ward", "Action"],
+        empty: "Add a resident and update rehab progress to start tracking milestones."
+      },
+      reunification: {
+        eyebrow: "Family reunification",
+        title: "Track family leads and safe return readiness.",
+        copy: "Capture family tracing information, field verification status, counselling needs, and post-return actions.",
+        board: "Reunification board",
+        boardCopy: "Family lead details, verification readiness, resident status, and next action",
+        search: "Search family lead, village, contact note, or resident name",
+        tabs: ["Leads", "Pending", "Ready"],
+        empty: "Add family reunification information to start building the return pipeline."
+      }
+    };
+
+    function statusClass(status) {
+      return status === "Stable" ? "good" : status === "Critical" ? "risk" : "watch";
+    }
+
+    function initials(name) {
+      return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("") || "AG";
+    }
+
+    function saveResidents() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(residents));
+      updateSyncTime();
+    }
+
+    function updateSyncTime() {
+      const time = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      document.querySelector("#lastUpdated").textContent = `Updated today at ${time}`;
+    }
+
+    function setTableHeaders() {
+      const headers = {
+        dashboard: ["Registration no.", "Resident", "Gender", "Status", "Ward", "Rehab", "Family lead", "Next action"],
+        residents: ["Registration no.", "Resident", "Gender", "Status", "Ward", "Rehab", "Family lead", "Next action"],
+        health: ["Registration no.", "Resident", "Status", "Health risk", "Health information", "Next action"],
+        rehab: ["Registration no.", "Resident", "Ward", "Rehab progress", "Status", "Next action"],
+        reunification: ["Registration no.", "Resident", "Ward", "Family lead", "Status", "Next action"]
+      }[activeSection];
+
+      tableHeaderRow.innerHTML = headers.map((header) => `<th>${header}</th>`).join("");
+    }
+
+    function residentButton(resident) {
+      const photo = resident.photo
+        ? `<img class="resident-photo" src="${resident.photo}" alt="${resident.name}">`
+        : `<span class="avatar">${initials(resident.name)}</span>`;
+      return `
+        <button class="resident" type="button" data-view="${resident.id}">
+          ${photo}
+          <span><b>${resident.name}</b><span>Age ${resident.age || "not set"}</span></span>
+        </button>
+      `;
+    }
+
+    function rowForSection(resident) {
+      const actionButtons = `
+        <div class="row-actions">
+          <button class="status link" type="button" data-view="${resident.id}">${resident.action || "View profile"}</button>
+          <button class="status returned" type="button" data-returned="${resident.id}">
+            ${resident.returnedHome ? "Returned home" : "Mark returned home"}
+          </button>
+          <button class="status watch" type="button" data-edit="${resident.id}">Edit</button>
+          <button class="status risk" type="button" data-delete="${resident.id}">Delete</button>
+        </div>
+      `;
+
+      if (activeSection === "health") {
+        return `
+          <tr>
+            <td>${resident.registrationNumber}</td>
+            <td>${residentButton(resident)}</td>
+            <td><span class="status ${resident.returnedHome ? "returned" : statusClass(resident.status)}">${resident.returnedHome ? "Returned home" : resident.status}</span></td>
+            <td>${resident.risk}</td>
+            <td>${resident.health || "Health information not entered"}</td>
+            <td>${actionButtons}</td>
+          </tr>
+        `;
+      }
+
+      if (activeSection === "rehab") {
+        return `
+          <tr>
+            <td>${resident.registrationNumber}</td>
+            <td>${residentButton(resident)}</td>
+            <td>${resident.ward}</td>
+            <td><div class="bar ${resident.rehab > 80 ? "green" : resident.rehab < 45 ? "amber" : "blue"}"><i style="width:${resident.rehab}%"></i></div><span class="subtle">${resident.rehab}% complete</span></td>
+            <td><span class="status ${resident.returnedHome ? "returned" : statusClass(resident.status)}">${resident.returnedHome ? "Returned home" : resident.status}</span></td>
+            <td>${actionButtons}</td>
+          </tr>
+        `;
+      }
+
+      if (activeSection === "reunification") {
+        return `
+          <tr>
+            <td>${resident.registrationNumber}</td>
+            <td>${residentButton(resident)}</td>
+            <td>${resident.ward}</td>
+            <td>${resident.family || "Family lead not entered"}</td>
+            <td><span class="status ${resident.returnedHome ? "returned" : statusClass(resident.status)}">${resident.returnedHome ? "Returned home" : resident.status}</span></td>
+            <td>${actionButtons}</td>
+          </tr>
+        `;
+      }
+
+      return `
+        <tr>
+          <td>${resident.registrationNumber}</td>
+          <td>${residentButton(resident)}</td>
+          <td>${resident.gender || "Not entered"}</td>
+          <td><span class="status ${resident.returnedHome ? "returned" : statusClass(resident.status)}">${resident.returnedHome ? "Returned home" : resident.status}</span></td>
+          <td>${resident.ward}</td>
+          <td><div class="bar ${resident.rehab > 80 ? "green" : resident.rehab < 45 ? "amber" : "blue"}"><i style="width:${resident.rehab}%"></i></div><span class="subtle">${resident.rehab}% complete</span></td>
+          <td>${resident.family || "Not entered"}</td>
+          <td>${actionButtons}</td>
+        </tr>
+      `;
+    }
+
+    function setSection(section) {
+      activeSection = section;
+      activeBoardView = 0;
+      const view = sectionViews[section];
+      document.querySelectorAll(".nav button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.section === section);
+      });
+      document.querySelector("#sectionEyebrow").textContent = view.eyebrow;
+      document.querySelector("#sectionTitle").textContent = view.title;
+      document.querySelector("#sectionCopy").textContent = view.copy;
+      document.querySelector("#boardTitle").textContent = view.board;
+      document.querySelector("#boardCopy").textContent = view.boardCopy;
+      document.querySelector("#search").placeholder = view.search;
+      document.querySelector("#tabOne").textContent = view.tabs[0];
+      document.querySelector("#tabTwo").textContent = view.tabs[1];
+      document.querySelector("#tabThree").textContent = view.tabs[2];
+      document.querySelectorAll("[data-board-view]").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.boardView) === activeBoardView);
+      });
+      if (section !== "reunification") activePipeline = "all";
+      document.querySelectorAll("[data-pipeline]").forEach((button) => {
+        button.classList.toggle("active", section === "reunification" && button.dataset.pipeline === activePipeline);
+      });
+      setTableHeaders();
+      renderRows();
+    }
+
+    function setBoardView(viewIndex) {
+      activeBoardView = viewIndex;
+      document.querySelectorAll("[data-board-view]").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.boardView) === activeBoardView);
+      });
+      renderRows();
+    }
+
+    function applyBoardView(records) {
+      const result = [...records];
+      const statusRank = { Critical: 0, Watch: 1, Stable: 2 };
+      const riskRank = { High: 0, Moderate: 1, Low: 2 };
+
+      if (activeSection === "dashboard") {
+        if (activeBoardView === 0) return result.sort((a, b) => statusRank[a.status] - statusRank[b.status]);
+        if (activeBoardView === 1) return result.sort((a, b) => a.ward.localeCompare(b.ward));
+        return result.filter((resident) => resident.family.trim());
+      }
+
+      if (activeSection === "residents") {
+        if (activeBoardView === 0) return result;
+        if (activeBoardView === 1) return result.sort((a, b) => a.ward.localeCompare(b.ward));
+        return result.sort((a, b) => statusRank[a.status] - statusRank[b.status]);
+      }
+
+      if (activeSection === "health") {
+        if (activeBoardView === 0) return result;
+        if (activeBoardView === 1) return result.sort((a, b) => riskRank[a.risk] - riskRank[b.risk]);
+        return result.filter((resident) => resident.action.trim());
+      }
+
+      if (activeSection === "rehab") {
+        if (activeBoardView === 0) return result.sort((a, b) => b.rehab - a.rehab);
+        if (activeBoardView === 1) return result.sort((a, b) => a.ward.localeCompare(b.ward));
+        return result.filter((resident) => resident.action.trim());
+      }
+
+      if (activeBoardView === 0) return result.filter((resident) => resident.family.trim());
+      if (activeBoardView === 1) return result.filter((resident) => resident.family.trim() && !resident.returnedHome);
+      return result.filter((resident) => resident.returnedHome);
+    }
+
+    function updateMetrics() {
+      const total = residents.length;
+      const healthNotes = residents.filter((resident) => resident.health.trim()).length;
+      const familyLeads = residents.filter((resident) => resident.family.trim()).length;
+      const returnedHome = residents.filter((resident) => resident.returnedHome).length;
+      const averageRehab = total
+        ? Math.round(residents.reduce((sum, resident) => sum + Number(resident.rehab || 0), 0) / total)
+        : 0;
+
+      document.querySelector("#metricResidents").textContent = total;
+      document.querySelector("#metricHealth").textContent = healthNotes;
+      document.querySelector("#metricRehab").textContent = `${averageRehab}%`;
+      document.querySelector("#metricFamily").textContent = familyLeads;
+
+      document.querySelector("#pipelineIdentity").textContent = total
+        ? `${total} resident profile${total === 1 ? "" : "s"} entered for care tracking.`
+        : "No resident identity clues entered yet.";
+      document.querySelector("#pipelinePending").textContent = familyLeads
+        ? `${familyLeads} family lead${familyLeads === 1 ? "" : "s"} available for verification.`
+        : "No pending family leads entered yet.";
+      document.querySelector("#pipelineActive").textContent = familyLeads
+        ? "Review entered family information to plan counselling and reunification readiness."
+        : "No active family counselling records yet.";
+      document.querySelector("#pipelineMonitoring").textContent = total
+        ? `${returnedHome} resident${returnedHome === 1 ? "" : "s"} marked as successfully returned home.`
+        : "No post-return monitoring records yet.";
+
+      ["Medication", "Mobility", "Nutrition", "Social"].forEach((name) => {
+        const value = healthNotes ? averageRehab : 0;
+        document.querySelector(`#chart${name}`).style.width = `${value}%`;
+        document.querySelector(`#score${name}`).textContent = value;
+      });
+    }
+
+    function renderRows() {
+      const term = search.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const ward = wardFilter.value;
+      const matchingResidents = residents.filter((resident) => {
+        const blob = `${resident.registrationNumber} ${resident.name} ${resident.id} ${resident.gender} ${resident.maritalStatus} ${resident.ward} ${resident.family} ${resident.health}`.toLowerCase();
+        const pipelineMatch = activePipeline === "all"
+          || activePipeline === "identity"
+          || (activePipeline === "pending" && resident.family.trim() && !resident.returnedHome)
+          || (activePipeline === "active" && resident.family.trim() && !resident.returnedHome)
+          || (activePipeline === "returned" && resident.returnedHome);
+        return blob.includes(term)
+          && pipelineMatch
+          && (status === "all" || resident.status === status)
+          && (ward === "all" || resident.ward === ward);
+      });
+      const visible = applyBoardView(matchingResidents);
+
+      if (!visible.length) {
+        setTableHeaders();
+        rows.innerHTML = `
+          <tr>
+            <td colspan="${activeSection === "dashboard" || activeSection === "residents" ? 8 : 6}">
+              <div class="empty-state">
+                <strong>No residents added yet</strong>
+                ${sectionViews[activeSection].empty}
+              </div>
+            </td>
+          </tr>
+        `;
+        updateMetrics();
+        return;
+      }
+
+      setTableHeaders();
+      rows.innerHTML = visible.map((resident) => rowForSection(resident)).join("");
+
+      updateMetrics();
+    }
+
+    function openResident(id) {
+      const resident = residents.find((item) => item.id === id);
+      if (!resident) return;
+      document.querySelector("#drawerName").textContent = resident.name;
+      document.querySelector("#drawerMeta").textContent = `${resident.registrationNumber} · ${resident.gender || "Gender not entered"} · ${resident.ward} ward · Age ${resident.age || "not set"}`;
+      const drawerPhoto = document.querySelector("#drawerPhoto");
+      const drawerPhotoFallback = document.querySelector("#drawerPhotoFallback");
+      drawerPhoto.src = resident.photo || "";
+      drawerPhoto.alt = `${resident.name} patient photo`;
+      drawerPhoto.hidden = !resident.photo;
+      drawerPhotoFallback.textContent = initials(resident.name);
+      drawerPhotoFallback.hidden = Boolean(resident.photo);
+      const drawerStatus = document.querySelector("#drawerStatus");
+      drawerStatus.textContent = resident.status;
+      drawerStatus.className = `status ${statusClass(resident.status)}`;
+      document.querySelector("#drawerRisk").textContent = resident.risk;
+      document.querySelector("#drawerRehab").textContent = `${resident.rehab}%`;
+      document.querySelector("#drawerFamily").textContent = resident.family ? "Entered" : "Not entered";
+      document.querySelector("#drawerReview").textContent = resident.action || "Not scheduled";
+      document.querySelector("#drawerNotes").innerHTML = [
+        resident.health ? `Health: ${resident.health}` : "Health information not entered.",
+        resident.family ? `Family: ${resident.family}` : "Family reunification information not entered.",
+        resident.action ? `Next action: ${resident.action}` : "Next action not entered.",
+        resident.maritalStatus ? `Marital status: ${resident.maritalStatus}` : "Marital status not entered."
+      ].map((note) => `<li>${note}</li>`).join("");
+      drawer.classList.add("open");
+    }
+
+    function openForm(id = "") {
+      const resident = residents.find((item) => item.id === id);
+      document.querySelector("#formTitle").textContent = resident ? "Edit resident" : "Add resident";
+      document.querySelector("#editId").value = resident?.id || "";
+      document.querySelector("#residentRegistration").value = resident?.registrationNumber || "";
+      document.querySelector("#residentName").value = resident?.name || "";
+      document.querySelector("#residentAge").value = resident?.age || "";
+      document.querySelector("#residentGender").value = resident?.gender || "";
+      document.querySelector("#residentWard").value = resident?.ward || "Medical";
+      document.querySelector("#residentStatus").value = resident?.status || "Stable";
+      document.querySelector("#residentRisk").value = resident?.risk || "Low";
+      document.querySelector("#residentRehab").value = resident?.rehab ?? 0;
+      document.querySelector("#residentHealth").value = resident?.health || "";
+      document.querySelector("#residentFamily").value = resident?.family || "";
+      document.querySelector("#residentAction").value = resident?.action || "";
+      document.querySelector("#residentMaritalStatus").value = resident?.maritalStatus || "";
+      selectedPhotoData = resident?.photo || "";
+      updatePhotoPreview();
+      intakeDrawer.classList.add("open");
+    }
+
+    function updatePhotoPreview() {
+      const preview = document.querySelector("#photoPreview");
+      preview.src = selectedPhotoData;
+      preview.hidden = !selectedPhotoData;
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select an image file");
+        event.target.value = "";
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("Photo must be smaller than 5 MB");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const maxSize = 400;
+          const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+          selectedPhotoData = canvas.toDataURL("image/jpeg", 0.82);
+          updatePhotoPreview();
+          showToast("Patient photo ready to save");
+        };
+        image.onerror = () => showToast("Unable to read this photo");
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearForm() {
+      residentForm.reset();
+      document.querySelector("#editId").value = "";
+      document.querySelector("#residentRehab").value = 0;
+      document.querySelector("#formTitle").textContent = "Add resident";
+      selectedPhotoData = "";
+      updatePhotoPreview();
+    }
+
+    function deleteResident(id) {
+      residents = residents.filter((resident) => resident.id !== id);
+      saveResidents();
+      renderRows();
+      drawer.classList.remove("open");
+      showToast("Resident record deleted");
+    }
+
+    function markReturnedHome(id) {
+      residents = residents.map((resident) => {
+        if (resident.id !== id) return resident;
+        return {
+          ...resident,
+          returnedHome: true,
+          action: resident.action || "Post-return monitoring"
+        };
+      });
+      saveResidents();
+      setSection("reunification");
+      showToast("Resident marked as successfully returned home");
+    }
+
+    function filterPipeline(pipeline) {
+      activePipeline = pipeline;
+      setSection("reunification");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.addEventListener("click", (event) => {
+      const viewTarget = event.target.closest("[data-view]");
+      if (viewTarget) openResident(viewTarget.dataset.view);
+      const editTarget = event.target.closest("[data-edit]");
+      if (editTarget) openForm(editTarget.dataset.edit);
+      const deleteTarget = event.target.closest("[data-delete]");
+      if (deleteTarget && confirm("Delete this resident record?")) deleteResident(deleteTarget.dataset.delete);
+      const returnedTarget = event.target.closest("[data-returned]");
+      if (returnedTarget) markReturnedHome(returnedTarget.dataset.returned);
+      const pipelineTarget = event.target.closest("[data-pipeline]");
+      if (pipelineTarget) filterPipeline(pipelineTarget.dataset.pipeline);
+      const toastTarget = event.target.closest("[data-toast]");
+      if (toastTarget) showToast(toastTarget.dataset.toast);
+    });
+
+    document.querySelector("#newResident").addEventListener("click", () => openForm());
+    document.querySelectorAll(".nav button").forEach((button) => {
+      button.addEventListener("click", () => setSection(button.dataset.section));
+    });
+    document.querySelectorAll("[data-board-view]").forEach((button) => {
+      button.addEventListener("click", () => setBoardView(Number(button.dataset.boardView)));
+    });
+    document.querySelector("#closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
+    document.querySelector("#closeIntake").addEventListener("click", () => intakeDrawer.classList.remove("open"));
+    document.querySelector("#resetForm").addEventListener("click", clearForm);
+    document.querySelector("#residentPhoto").addEventListener("change", handlePhotoUpload);
+    residentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const editId = document.querySelector("#editId").value;
+      const existingResident = residents.find((item) => item.id === editId);
+      const resident = {
+        id: editId || `AG-${Date.now().toString().slice(-6)}`,
+        registrationNumber: document.querySelector("#residentRegistration").value.trim(),
+        name: document.querySelector("#residentName").value.trim(),
+        age: document.querySelector("#residentAge").value,
+        gender: document.querySelector("#residentGender").value,
+        ward: document.querySelector("#residentWard").value,
+        status: document.querySelector("#residentStatus").value,
+        risk: document.querySelector("#residentRisk").value,
+        rehab: Math.min(100, Math.max(0, Number(document.querySelector("#residentRehab").value || 0))),
+        health: document.querySelector("#residentHealth").value.trim(),
+        family: document.querySelector("#residentFamily").value.trim(),
+        action: document.querySelector("#residentAction").value.trim(),
+        photo: selectedPhotoData,
+        maritalStatus: document.querySelector("#residentMaritalStatus").value,
+        returnedHome: existingResident?.returnedHome || false
+      };
+
+      if (!resident.registrationNumber || !resident.name) {
+        showToast("Please enter registration number and resident name");
+        return;
+      }
+
+      const duplicateRegistration = residents.some((item) =>
+        item.registrationNumber.toLowerCase() === resident.registrationNumber.toLowerCase()
+        && item.id !== editId
+      );
+      if (duplicateRegistration) {
+        showToast("This registration number is already in use");
+        return;
+      }
+
+      if (editId) {
+        residents = residents.map((item) => item.id === editId ? resident : item);
+      } else {
+        residents.push(resident);
+      }
+
+      saveResidents();
+      renderRows();
+      clearForm();
+      intakeDrawer.classList.remove("open");
+      showToast("Resident record saved");
+    });
+    [search, statusFilter, wardFilter].forEach((input) => input.addEventListener("input", renderRows));
+    updateSyncTime();
+    window.setInterval(updateSyncTime, 60000);
+    setSection("dashboard");
+  </script>
+</body>
+</html>
